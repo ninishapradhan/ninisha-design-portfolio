@@ -1,256 +1,463 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" class="js loading">
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Ninisha Pradhan — Design & Front-end Portfolio</title>
+<title>Ninisha Pradhan portfolio</title>
+<meta name="description" content="Ninisha Pradhan builds brands people watch, read and talk about: storytelling, PR, product marketing, B2B content and web." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@400;600;700;800&display=swap" />
-<style>
-  :root {
-    --purple: #5612BD;
-    --purple-deep: #250651;
-    --purple-light: #D7BDFF;
-    --violet: #9250F2;
-    --cyan: #67E1F7;
-    --cyan-cta: #85ECFF;
-    --surface: #F9F5FF;
-    --fg: #100D0C;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: "Nunito Sans", system-ui, -apple-system, sans-serif;
-    color: var(--purple-deep);
-    background: linear-gradient(180deg, #fff 0%, var(--surface) 100%);
-    min-height: 100vh;
-  }
-  .wrap { max-width: 1140px; margin: 0 auto; padding: 96px 32px 120px; }
-  .eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    font-weight: 800;
-    font-size: 12px;
-    letter-spacing: 0.18em;
-    text-transform: uppercase;
-    color: var(--purple);
-  }
-  .eyebrow::before {
-    content: "";
-    width: 12px;
-    height: 6px;
-    background: var(--purple);
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 69 34'><path d='M47.8 34l-.4-4.3c0-7.1-5.4-12.4-27.9-12.4L0 17l19.5-.3c22.6 0 27.9-5 27.9-12.4L47.8 0l.4 4.3c.6 6.6 7.2 11.8 15.4 12.4L69 17l-5.3.3c-8.3.5-14.9 5.8-15.5 12.4L47.8 34z'/></svg>") center / contain no-repeat;
-    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 69 34'><path d='M47.8 34l-.4-4.3c0-7.1-5.4-12.4-27.9-12.4L0 17l19.5-.3c22.6 0 27.9-5 27.9-12.4L47.8 0l.4 4.3c.6 6.6 7.2 11.8 15.4 12.4L69 17l-5.3.3c-8.3.5-14.9 5.8-15.5 12.4L47.8 34z'/></svg>") center / contain no-repeat;
-  }
-  h1 {
-    font-weight: 800;
-    letter-spacing: -0.025em;
-    font-size: 64px;
-    line-height: 1.05;
-    margin: 18px 0 18px;
-  }
-  h1 .grad {
-    background: linear-gradient(110deg, var(--cyan) 0%, var(--purple) 35%, var(--violet) 70%, var(--cyan) 100%);
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-  }
-  .lede { color: #5b4f70; max-width: 720px; font-size: 18px; line-height: 1.6; margin: 0; }
-  h2 {
-    font-weight: 800;
-    font-size: 28px;
-    letter-spacing: -0.015em;
-    margin: 56px 0 8px;
-    color: var(--purple-deep);
-  }
-  .section-sub { color: #6F6883; font-size: 15px; margin: 0 0 24px; line-height: 1.5; }
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-  .grid--2 { grid-template-columns: repeat(2, 1fr); }
-  .grid--feature { grid-template-columns: 1fr; }
-  .card {
-    display: block;
-    padding: 26px;
-    background: #fff;
-    border: 1px solid rgba(207, 194, 212, 0.5);
-    border-radius: 18px;
-    text-decoration: none;
-    color: inherit;
-    box-shadow: 0 14px 40px -22px rgba(86, 18, 189, 0.18);
-    transition: box-shadow 0.25s ease, transform 0.25s ease, border-color 0.25s ease;
-  }
-  .card:hover {
-    box-shadow: 0 28px 60px -22px rgba(86, 18, 189, 0.32);
-    transform: translateY(-2px);
-    border-color: var(--purple-light);
-  }
-  .card__kind {
-    font-weight: 800;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--purple);
-    margin-bottom: 12px;
-  }
-  .card__h { font-weight: 800; font-size: 19px; color: var(--purple-deep); letter-spacing: -0.01em; line-height: 1.3; }
-  .card__sub { color: #6F6883; font-size: 14px; margin: 8px 0 14px; line-height: 1.5; }
-  .card__cta { color: var(--purple); font-weight: 700; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
-  .card--feature .card__h { font-size: 24px; }
-  .footer {
-    margin-top: 80px;
-    padding-top: 32px;
-    border-top: 1px solid rgba(207, 194, 212, 0.4);
-    color: #6F6883;
-    font-size: 14px;
-  }
-  .footer a { color: var(--purple); font-weight: 700; }
-  @media (max-width: 900px) {
-    .wrap { padding: 56px 20px 80px; }
-    h1 { font-size: 40px; }
-    .grid, .grid--2 { grid-template-columns: 1fr; }
-  }
-</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="video/video.css?v=5" />
+<link rel="stylesheet" href="home/home.css?v=9" />
 </head>
 <body>
-<div class="wrap">
 
-  <header>
-    <span class="eyebrow">Design & Front-end Portfolio</span>
-    <h1>Ninisha Pradhan, designing <span class="grad">commerce experiences</span> end to end.</h1>
-    <p class="lede">A working portfolio of pages I designed and shipped at DaVinci Commerce (formerly Jivox). Brand, layout, motion, copy, and front-end implementation — built as production WordPress plugins, rendered here as live previews. Click any card to open the page with animations and interactions intact.</p>
+<nav class="nav" aria-label="Portfolio">
+  <a class="nav__name" href="./">Ninisha Pradhan</a>
+  <div class="nav__tabs">
+    <a class="nav__tab" href="./" aria-current="page">Home</a>
+    <a class="nav__tab" href="./video.html">Storytelling</a>
+    <a class="nav__tab" href="./web.html">Web</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hh">
+    <h1 class="hh__title" aria-label="I build brands people watch, read and talk about.">
+      <span aria-hidden="true" style="--i:0">I</span> <span aria-hidden="true" style="--i:1">build</span> <span aria-hidden="true" style="--i:2">brands</span> <span aria-hidden="true" style="--i:3">people</span><br />
+      <span aria-hidden="true" class="v" data-g="watch" style="--i:4">watch,</span> <span aria-hidden="true" class="v" data-g="read" style="--i:5">read</span> <span aria-hidden="true" class="v" style="--i:6">and</span> <span aria-hidden="true" class="v" data-g="talk" style="--i:7">talk&nbsp;about.</span>
+    </h1>
+    <div class="shelf" aria-hidden="true">
+      <figure class="piece" data-g="watch" style="--i:0;--ar:0.5625;--ry:24deg"><figcaption>Storytelling</figcaption><video src="video/media/neem-hook-1-preview.mp4" poster="video/media/neem-hook-1.jpg" muted loop playsinline autoplay preload="metadata"></video></figure>
+      <figure class="piece" data-g="read" style="--i:1;--ar:1.6;--ry:15deg"><figcaption>Web design and build</figcaption><video src="home/work/site.mp4" poster="home/work/site.jpg" muted loop playsinline autoplay preload="metadata"></video></figure>
+      <figure class="piece piece--pr" data-g="talk read" style="--i:2;--ar:0.86;--ry:6deg"><figcaption>PR and comms</figcaption><div class="prc"><small>Series A launch</small><strong>140+</strong><span>outlets in 72 hours</span><div class="ticker"><ul id="ticker"></ul></div></div></figure>
+      <figure class="piece" data-g="read talk" style="--i:3;--ar:0.8;--ry:-6deg"><figcaption>Thought leadership</figcaption><img src="home/work/carousel-1.jpg" alt="" /></figure>
+      <figure class="piece" data-g="read" style="--i:4;--ar:1.6;--ry:-15deg"><figcaption>B2B case studies</figcaption><img src="web/shots/diageo.jpg" alt="" /></figure>
+      <figure class="piece" data-g="watch" style="--i:5;--ar:0.5625;--ry:-24deg"><figcaption>Creators</figcaption><video src="video/media/spotted-samdish-preview.mp4" poster="video/media/spotted-samdish.jpg" muted loop playsinline autoplay preload="metadata"></video></figure>
+    </div>
+    <a class="hh__scroll" href="#about">Scroll</a>
   </header>
 
-  <section>
-    <h2>Agentic BrandStore</h2>
-    <p class="section-sub">The full product story across six linked pages, from the umbrella overview to the individual layers and the protocols underneath. Pinned scroll journeys, depth-staged architecture scenes, animated rail systems, and static fallbacks, all built mobile-first.</p>
-    <div class="grid grid--feature">
-      <a class="card card--feature" href="./case-studies/product/experience.html">
-        <div class="card__kind">Layer · Experience · Featured</div>
-        <div class="card__h">The branded AI Storefront</div>
-        <div class="card__sub">The most visually involved page in the set. A running Storefront demo, concierge-style answers, curated looks, colourways and reviews, a configure-and-launch flow, and a buy-vs-build comparison. Start here.</div>
-        <div class="card__cta">Open →</div>
-      </a>
+  <section class="sec" id="about">
+    <div class="intro">
+      <h2 class="h2 rise">Not just the campaign. <i>The team, the voice and the audience behind it.</i></h2>
+      <p class="rise" style="--i:1">I've built a brand function from zero, led two company rebrands and designed and coded the website myself. MBA from ISB (PGP Class of 2025).</p>
     </div>
-    <div class="grid">
-      <a class="card" href="./case-studies/product/overview.html">
-        <div class="card__kind">Agentic BrandStore · Overview</div>
-        <div class="card__h">Get discovered, chosen, and bought</div>
-        <div class="card__sub">The hub page: platform diagram, a scroll-scrubbed three-act journey, the enrichment engine flow, and a revolving category ticker.</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/product/discovery.html">
-        <div class="card__kind">Layer · Discovery</div>
-        <div class="card__h">Get discovered across AI</div>
-        <div class="card__sub">How enriched content surfaces a brand when a shopper describes a need, plus a multi-LLM logo marquee and Contextual Rank.</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/product/purchase.html">
-        <div class="card__kind">Layer · Purchase</div>
-        <div class="card__h">Paths to purchase</div>
-        <div class="card__sub">A clean hand-off from the conversation to your checkout, a retailer, or the nearest store with stock.</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/product/content-enrichment.html">
-        <div class="card__kind">Deep dive · Content Enrichment</div>
-        <div class="card__h">The engine behind discoverability</div>
-        <div class="card__sub">Without-vs-with enrichment, the engine architecture, and a depth-staged scene showing how answers get assembled.</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/product/acp-ucp.html">
-        <div class="card__kind">Deep dive · Protocols</div>
-        <div class="card__h">Built on ACP+, UCP+, and GEO+</div>
-        <div class="card__sub">The open protocols of agentic commerce, with an animated rails-and-train scene distributing to every AI surface.</div>
-        <div class="card__cta">Open →</div>
-      </a>
+    <div class="stats">
+      <div class="stat2 rise" style="--i:0"><b data-count>55K+</b><span>organic followers in 4 months, no boosted posts</span></div>
+      <div class="stat2 rise" style="--i:1"><b data-count>140+</b><span>outlets carried a ₹110 Cr Series A in 72 hours</span></div>
+      <div class="stat2 rise" style="--i:2"><b data-count>8</b><span>people hired in a month to build the team</span></div>
+      <div class="stat2 rise" style="--i:3"><b data-count>12+</b><span>creative, influencer and production agencies run</span></div>
+    </div>
+    <div class="built rise"><small>Built at</small><b>Mesa School of Business</b><b>DaVinci Commerce</b><b>Peak XV Partners</b><b>G2</b><b>Finvolv</b></div>
+  </section>
+
+  <section class="sec" id="what-i-do">
+    <div class="sec__head"><h2 class="h2 rise">What I do, <i>and the number behind each.</i></h2></div>
+    <div class="tabs" role="tablist" aria-label="Disciplines">
+      <button class="tab" role="tab" aria-selected="true" data-tab="0">Storytelling and social</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="1">Creators</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="2">PR and comms</button>
+      <button class="tab" role="tab" aria-selected="false">Campaigns and film</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="3">Product marketing and web</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="4">B2B content</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="5">Team building</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="6">Events</button>
+    </div>
+    <div class="panels">
+      <div class="pan on" role="tabpanel">
+        <div class="viz"><div class="vreels">
+          <span class="vreel" style="--y:3cqw;--r:-3deg"><video data-src="video/media/neem-hook-1-preview.mp4" poster="video/media/neem-hook-1.jpg" muted loop playsinline preload="none"></video></span>
+          <span class="vreel" style="--y:-2cqw;--r:2deg"><video data-src="video/media/zepto-diwali-breakdown-preview.mp4" poster="video/media/zepto-diwali-breakdown.jpg" muted loop playsinline preload="none"></video></span>
+          <span class="vreel" style="--y:2cqw;--r:-1.5deg"><video data-src="video/media/spotted-the-networker-preview.mp4" poster="video/media/spotted-the-networker.jpg" muted loop playsinline preload="none"></video></span>
+          <span class="vreel" style="--y:-3cqw;--r:3deg"><video data-src="video/media/him-r1-revised-preview.mp4" poster="video/media/him-r1-revised.jpg" muted loop playsinline preload="none"></video></span>
+        </div></div>
+        <div class="info">
+          <div class="big">55K+</div>
+          <p class="info__cap">organic followers in 4 months, with no boosted posts</p>
+          <dl class="facts">
+            <div><dt>273K</dt><dd>views and 12K+ saves on one AI learning reel</dd></div>
+            <div><dt>200K+</dt><dd>views on Too Young For This, an original series</dd></div>
+            <div><dt>115K</dt><dd>views on the Zepto Soan Papdi breakdown</dd></div>
+          </dl>
+          <a class="go" href="./video.html">Watch the work &#8599;</a>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--violet"><div class="vreels">
+          <span class="vreel" style="--y:-2cqw;--r:2deg"><video data-src="video/media/ashneer-mentorship-preview.mp4" poster="video/media/ashneer-mentorship.jpg" muted loop playsinline preload="none"></video><em>With Ashneer Grover</em></span>
+          <span class="vreel" style="--y:3cqw;--r:-3deg"><video data-src="video/media/spotted-samdish-preview.mp4" poster="video/media/spotted-samdish.jpg" muted loop playsinline preload="none"></video><em>With Samdish Bhatia</em></span>
+          <span class="vreel" style="--y:-3cqw;--r:1.5deg"><video data-src="video/media/food-pharmer-preview.mp4" poster="video/media/food-pharmer.jpg" muted loop playsinline preload="none"></video><em>With FoodPharmer</em></span>
+          <span class="vreel" style="--y:2cqw;--r:-2deg"><video data-src="video/media/cold-calling-r1-preview.mp4" poster="video/media/cold-calling-r1.jpg" muted loop playsinline preload="none"></video><em>With Saad Khaja</em></span>
+        </div></div>
+        <div class="info">
+          <div class="big">4M+</div>
+          <p class="info__cap">views from creator collaborations</p>
+          <dl class="facts">
+            <div><dt>2.2M</dt><dd>with Raj Shamani</dd></div>
+            <div><dt>1.75M</dt><dd>with Major Rishabh Singh Sambyal</dd></div>
+            <div><dt>180K+</dt><dd>YouTube views in under 24 hours with Ashneer Grover</dd></div>
+          </dl>
+          <a class="go" href="./video.html">Watch the work &#8599;</a>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz"><div class="wall" id="wall"></div></div>
+        <div class="info">
+          <div class="big">140+</div>
+          <p class="info__cap">outlets in 72 hours for a ₹110 Cr Series A</p>
+          <dl class="facts">
+            <div><dt>125M</dt><dd>potential audience reached</dd></div>
+            <div><dt>Forbes India</dt><dd>feature on the co-founders</dd></div>
+            <div><dt>48 hours</dt><dd>to halve negative sentiment: crisis comms at senior executive level, Peak XV</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--violet"><div class="vcamp">
+          <button type="button" class="tile" data-g="gifts" style="--ar:1.036"><img src="home/work/gift-1.jpg" alt="Comic panel from The 12 Gifts of Commerce Media" loading="lazy" /><em>Holiday comic series, 14 panels</em></button>
+          <button type="button" class="tile" data-g="carousel" style="--ar:0.8"><img src="home/work/carousel-1.jpg" alt="The Last Click cover slide" loading="lazy" /><em>Carousel, 9 slides</em></button>
+          <button type="button" class="tile" data-g="film" style="--ar:1.778"><video data-src="home/work/culture-preview.mp4" poster="home/work/culture.jpg" muted loop playsinline preload="none"></video><em>Founder film, 3:16</em></button>
+        </div></div>
+        <div class="info">
+          <div class="big">12</div>
+          <p class="info__cap">comic-strip "gifts" in a holiday email and newsletter series</p>
+          <dl class="facts">
+            <div><dt>Comic</dt><dd>The 12 Gifts of Commerce Media, written for DaVinci Commerce</dd></div>
+            <div><dt>Carousel</dt><dd>The Last Click, written and designed from my own essay for a venture capital firm</dd></div>
+            <div><dt>Film</dt><dd>Defining Your Startup's Culture, ideated and storyboarded at Sequoia Capital India</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--sky"><div class="vweb"><div class="bw"><div class="bw__bar"><i></i><i></i><i></i></div><div class="bw__body"><video data-src="home/work/site.mp4" poster="home/work/site.jpg" muted loop playsinline preload="none"></video></div></div></div></div>
+        <div class="info">
+          <div class="big big--s">3 weeks</div>
+          <p class="info__cap">from zero assets to a full rebrand and product launch</p>
+          <dl class="facts">
+            <div><dt>35K+</dt><dd>site visits in launch week, 3.5x the usual</dd></div>
+            <div><dt>17</dt><dd>live pages designed, written and coded</dd></div>
+            <div><dt>Top 50</dt><dd>NRF 2026 Innovator for the rebrand</dd></div>
+          </dl>
+          <a class="go" href="./web.html">See the pages &#8599;</a>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--blue"><div class="vdocs">
+          <a class="bw" href="./case-studies/case-study/diageo.html"><div class="bw__bar"><i></i><i></i><i></i></div><div class="bw__body"><img src="web/shots/diageo.jpg" alt="Diageo case study page" loading="lazy" /></div></a>
+          <button type="button" class="page" data-g="bank"><img src="home/work/bank-1.jpg" alt="Case study: a leading bank in Vietnam" loading="lazy" /><em>Case study, 7 pages</em></button>
+          <button type="button" class="page" data-g="module"><img src="home/work/module-1.jpg" alt="Product Configuration Platform module document" loading="lazy" /><em>Product document, 6 pages</em></button>
+        </div></div>
+        <div class="info">
+          <div class="big">14x</div>
+          <p class="info__cap">organic traffic growth at G2, with no ad spend</p>
+          <dl class="facts">
+            <div><dt>#1</dt><dd>on Google for over a year, for one buyer guide</dd></div>
+            <div><dt>35+</dt><dd>long-form buyer guides written</dd></div>
+            <div><dt>65%</dt><dd>the headline of a bank case study I wrote at Kuliza; open it on the left</dd></div>
+          </dl>
+          <a class="go" href="./web.html">See the case studies &#8599;</a>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--violet"><div class="orbit" style="container-type:inline-size">
+          <div class="orbit__ring" id="ring2" style="--d:70s"></div>
+          <div class="orbit__ring" id="ring1" style="--in:20%;--d:40s;animation-direction:reverse"></div>
+          <div class="orbit__core">Brand<br />team</div>
+          <span class="orbit__lab" style="left:62%;top:24%">8 hires</span>
+          <span class="orbit__lab" style="left:-4%;top:78%">12+ agencies</span>
+        </div></div>
+        <div class="info">
+          <div class="big">8</div>
+          <p class="info__cap">people hired in one month to build the team from zero</p>
+          <dl class="facts">
+            <div><dt>100+</dt><dd>candidates screened</dd></div>
+            <div><dt>12+</dt><dd>creative, influencer and production agencies managed</dd></div>
+            <div><dt>2</dt><dd>company rebrands led: Sequoia India to Peak XV, Jivox to DaVinci Commerce</dd></div>
+          </dl>
+        </div>
+      </div>
+      <div class="pan" role="tabpanel">
+        <div class="viz viz--blue"><div class="ticket">
+          <div class="ticket__main"><small>Mesa School of Business</small><strong>Demo Day</strong>
+            <div class="ticket__row"><span><b>50+</b>angel investors</span><span><b>500</b>investors on the livestream</span></div>
+          </div>
+          <div class="ticket__stub">Admit all</div>
+        </div></div>
+        <div class="info">
+          <div class="big big--s">₹7.5 Cr+</div>
+          <p class="info__cap">investor interest at the first Demo Day</p>
+          <dl class="facts">
+            <div><dt>50+</dt><dd>angel investors, with panelists from Kalaari Capital and Campus Fund</dd></div>
+            <div><dt>500</dt><dd>invited investors on Mesa's first YouTube livestream</dd></div>
+            <div><dt>500+</dt><dd>students and parents at orientations I branded and staged</dd></div>
+          </dl>
+        </div>
+      </div>
     </div>
   </section>
 
-  <section>
-    <h2>Case studies</h2>
-    <p class="section-sub">Customer stories rendered as standalone detail pages. Each has its own animated hero, count-up stats, marker quote reveal, and capability cards.</p>
-    <div class="grid grid--2">
-      <a class="card" href="./case-studies/case-study/diageo.html">
-        <div class="card__kind">Case study · Spirits Portfolio</div>
-        <div class="card__h">Diageo — From 15-day campaign cycles to under 24 hours</div>
-        <div class="card__sub">3.5x faster launches, 2x ROAS, $6.6M additional annual revenue. The Drum Awards 2026 Highly Commended.</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/case-study/giant-eagle.html">
-        <div class="card__kind">Case study · Retail Media</div>
-        <div class="card__h">Giant Eagle × Leap Media — First-party data via retail media</div>
-        <div class="card__sub">54% CTR lift, 15+ supplier brands, retail media at scale.</div>
-        <div class="card__cta">Open →</div>
-      </a>
+  <section class="sec" id="pr-campaign">
+    <div class="pr rise">
+      <div>
+        <p class="pr__label">Mesa's Series A announcement</p>
+        <h2 class="h2">A ₹110 crore raise, <i>everywhere in 72 hours.</i></h2>
+      </div>
+      <div class="pr__nums">
+        <div><b data-count>140+</b><span>outlets picked up the announcement</span></div>
+        <div><b data-count>125M</b><span>potential audience reached</span></div>
+        <div><b data-count>11.8M+</b><span>views on the lead partner reel</span></div>
+        <div><b data-count>20</b><span>news stories, plus 39 LinkedIn posts from industry voices</span></div>
+      </div>
+      <div class="mq" aria-label="Where the story ran"><div class="mq__t" id="mq1"></div></div>
+      <div class="mq mq--rev" aria-hidden="true"><div class="mq__t" id="mq2"></div></div>
     </div>
   </section>
 
-  <section>
-    <h2>BrandStore use cases</h2>
-    <p class="section-sub">Vertical-specific BrandStore pitches. Same template, customized voice and imagery per category.</p>
-    <div class="grid">
-      <a class="card" href="./case-studies/use-case/alcobev.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">AlcoBev</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/luxury-fashion.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Luxury Fashion</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/skincare.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Skincare</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/electronics.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Electronics</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/petcare.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Petcare</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/confectionery.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Confectionery</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/food-beverages.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Food & Beverages</div>
-        <div class="card__cta">Open →</div>
-      </a>
-      <a class="card" href="./case-studies/use-case/home-living.html">
-        <div class="card__kind">Use case</div>
-        <div class="card__h">Home & Living</div>
-        <div class="card__cta">Open →</div>
-      </a>
+  <section class="sec" id="experience">
+    <div class="sec__head"><h2 class="h2 rise">Where I've built. <i>A startup, a venture fund and three software companies.</i></h2></div>
+    <div class="xp">
+      <article class="xp__row">
+        <div class="xp__head"><h3 class="xp__name">Mesa School of Business</h3><p class="xp__role">Head of Brand, Founder's Office</p><p class="xp__line">Built the brand function from scratch: team, content, PR, creators and events.</p></div>
+        <div class="xp__pane rise">
+          <div class="xp__viz"><div class="vreels">
+            <span class="vreel" style="--r:-3deg"><video data-src="video/media/muffi-hook-1-preview.mp4" poster="video/media/muffi-hook-1.jpg" muted loop playsinline preload="none"></video></span>
+            <span class="vreel" style="--y:-2cqw;--r:2deg"><video data-src="video/media/spotted-ai-native-preview.mp4" poster="video/media/spotted-ai-native.jpg" muted loop playsinline preload="none"></video></span>
+            <span class="vreel" style="--r:-1deg"><video data-src="video/media/cold-calling-r1-preview.mp4" poster="video/media/cold-calling-r1.jpg" muted loop playsinline preload="none"></video></span>
+          </div></div>
+          <div class="xp__nums"><div><b>8</b><span>hires in one month</span></div><div><b>55K+</b><span>organic followers in 4 months</span></div><div><b>₹110 Cr</b><span>Series A media launch</span></div></div>
+        </div>
+      </article>
+      <article class="xp__row">
+        <div class="xp__head"><h3 class="xp__name">DaVinci Commerce</h3><p class="xp__role">Associate Director of Marketing</p><p class="xp__was">Formerly Jivox</p><p class="xp__line">Ran marketing end to end for an agentic-AI commerce platform, and built its website.</p></div>
+        <div class="xp__pane xp__pane--violet rise">
+          <div class="xp__viz"><div class="vweb">
+            <div class="bw"><div class="bw__bar"><i></i><i></i><i></i></div><div class="bw__body"><img src="web/shots/purchase-2.jpg" alt="" loading="lazy" /></div></div>
+          </div></div>
+          <div class="xp__nums"><div><b>3 weeks</b><span>to rebrand and launch from zero assets</span></div><div><b>35K+</b><span>site visits in launch week</span></div><div><b>2</b><span>awards: NRF Top 50 Innovator, Drum Awards</span></div></div>
+        </div>
+      </article>
+      <article class="xp__row">
+        <div class="xp__head"><h3 class="xp__name">Peak XV Partners</h3><p class="xp__role">Digital and Content Marketing</p><p class="xp__was">Formerly Sequoia Capital India and SEA</p><p class="xp__line">Led digital and content for the rebrand of India's leading venture fund, delivered 6 weeks early.</p></div>
+        <div class="xp__pane xp__pane--white rise">
+          <div class="xp__viz xp__viz--two"><div class="rename"><s>Sequoia India</s><u></u><b>Peak XV</b></div><button type="button" class="tile" data-g="film" style="--ar:1.778"><video data-src="home/work/culture-preview.mp4" poster="home/work/culture.jpg" muted loop playsinline preload="none"></video><em>Founder film, 3:16</em></button></div>
+          <div class="xp__nums"><div><b>4 teams</b><span>across 3 geographies on the rebrand</span></div><div><b>11M</b><span>reach for NatGeo's SheBuilds</span></div><div><b>48 hrs</b><span>to halve negative sentiment: crisis comms at senior executive level</span></div></div>
+        </div>
+      </article>
+      <article class="xp__row">
+        <div class="xp__head"><h3 class="xp__name">G2</h3><p class="xp__role">Content Marketing Specialist</p><p class="xp__line">Built the MarTech content engine for a B2B software review platform.</p></div>
+        <div class="xp__pane xp__pane--blue rise">
+          <div class="xp__viz"><div class="bars"><i style="--h:8%;--i:0"></i><i style="--h:16%;--i:1"></i><i style="--h:29%;--i:2"></i><i style="--h:47%;--i:3"></i><i style="--h:70%;--i:4"></i><i style="--h:100%;--i:5"></i></div></div>
+          <div class="xp__nums"><div><b>14x</b><span>organic traffic, no ad spend</span></div><div><b>#1</b><span>on Google for over a year</span></div><div><b>35+</b><span>long-form buyer guides</span></div></div>
+        </div>
+      </article>
+      <article class="xp__row">
+        <div class="xp__head"><h3 class="xp__name">Finvolv</h3><p class="xp__role">Associate Marketing Manager</p><p class="xp__was">Formerly Kuliza Technologies</p><p class="xp__line">Led go-to-market and positioning for a lending software company's pivot.</p></div>
+        <div class="xp__pane xp__pane--sky rise">
+          <div class="xp__viz xp__viz--two"><div class="pivot"><s>Services</s><em>&rarr;</em><b>Product</b></div><div class="pages"><button type="button" class="page" data-g="bank"><img src="home/work/bank-1.jpg" alt="Case study cover" loading="lazy" /><em>Case study</em></button><button type="button" class="page" data-g="module"><img src="home/work/module-1.jpg" alt="Product document cover" loading="lazy" /><em>Product document</em></button></div></div>
+          <div class="xp__nums"><div><b>$500K+</b><span>revenue in the first quarter after the pivot</span></div><div><b>440%</b><span>more event sign-ups</span></div><div><b>5+</b><span>analyst report features</span></div></div>
+        </div>
+      </article>
+    </div>
+    <div class="creds">
+      <div class="cred rise" style="--i:0"><small>Education</small><b>MBA from ISB</b><span>PGP Class of 2025</span></div>
+      <div class="cred rise" style="--i:1"><small>Education</small><b>R.V. College of Engineering</b><span>B.E. Biotechnology</span></div>
+      <div class="cred rise" style="--i:2"><small>Recognition</small><b>NRF 2026 Top 50 Innovator</b><span>DaVinci Commerce rebrand</span></div>
+      <div class="cred rise" style="--i:3"><small>Recognition</small><b>Drum Awards 2026</b><span>Highly Commended</span></div>
     </div>
   </section>
 
-  <section>
-    <h2>Main directory page</h2>
-    <p class="section-sub">The hub page on davincicommerce.ai that lists every case study and use case. Note: CTAs on this page are placeholders — open the individual case study and use case pages above for the full interactive experience.</p>
-    <div class="grid grid--feature">
-      <a class="card" href="./case-studies/main.html">
-        <div class="card__kind">Main · Directory</div>
-        <div class="card__h">Case Studies & Use Cases — main page</div>
-        <div class="card__sub">Tab switching between Commerce Marketing and BrandStore, filter chips, animated industry cycler, marquee, and supplier marquee.</div>
-        <div class="card__cta">Open →</div>
+  <section class="sec" id="work">
+    <div class="sec__head"><h2 class="h2 rise">See the work.</h2></div>
+    <div class="portals">
+      <a class="portal rise" href="./video.html">
+        <span class="portal__media"><video data-src="video/media/spotted-samdish-preview.mp4" poster="video/media/spotted-samdish.jpg" muted loop playsinline preload="none"></video></span>
+        <span class="portal__go" aria-hidden="true">&#8599;</span>
+        <span class="portal__tag">30 videos</span>
+        <h3 class="portal__name">Storytelling</h3>
+      </a>
+      <a class="portal portal--web rise" style="--i:1" href="./web.html">
+        <span class="portal__media"><img src="home/work/site.jpg" alt="" loading="lazy" /></span>
+        <span class="portal__go" aria-hidden="true">&#8599;</span>
+        <span class="portal__tag">17 live pages</span>
+        <h3 class="portal__name">Web</h3>
       </a>
     </div>
   </section>
+</main>
 
-  <footer class="footer">
-    Designed, written, and built by Ninisha Pradhan · DaVinci Commerce (formerly Jivox). Live pages on
-    <a href="https://davincicommerce.ai" target="_blank" rel="noopener">davincicommerce.ai</a>.
-  </footer>
+<footer class="foot" id="contact">
+  <div class="foot__panel">
+    <h2 class="h2">Building a brand from zero? <i>Let's talk.</i></h2>
+    <div class="contact__links">
+      <a href="https://www.linkedin.com/in/ninisha" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="mailto:ninisha.pradhan@gmail.com">ninisha.pradhan@gmail.com</a>
+    </div>
+  </div>
+  <p class="foot__small">Ninisha Pradhan, Bengaluru, India.</p>
+</footer>
 
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Work viewer" data-lenis-prevent>
+  <div class="lb__top"><div><b id="lbTitle"></b> <span id="lbSub"></span></div><button type="button" id="lbClose">Close</button></div>
+  <div class="lb__body" id="lbBody"></div>
+  <div class="lb__bot" id="lbNav"><button type="button" id="lbPrev">Previous</button><output id="lbCount"></output><button type="button" id="lbNext">Next</button></div>
 </div>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script>
+(function () {
+  var root = document.documentElement;
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var $ = function (s, c) { return [].slice.call((c || document).querySelectorAll(s)); };
+  var lenis = null;
+  if (window.Lenis && !reduce) {
+    lenis = new window.Lenis({ lerp: 0.09 });
+    (function raf(t) { lenis.raf(t); requestAnimationFrame(raf); })(0);
+  }
+
+  // Outlet names, used by the hero ticker, the PR wall and the marquees.
+  var OUT = ["The Economic Times", "Forbes India", "Mint", "The Hindu", "Times of India", "YourStory", "Inc42", "Entrackr", "DealStreetAsia", "Entrepreneur India", "Yahoo Finance", "India Today", "Business Standard", "ANI"];
+  function fill(id, list, tag, mark) {
+    var el = document.getElementById(id);
+    list.forEach(function (n, i) {
+      var s = document.createElement(tag); s.textContent = n; s.style.setProperty("--i", i);
+      if (mark) mark(s, n, i);
+      el.appendChild(s);
+    });
+  }
+  fill("ticker", OUT.concat(OUT), "li");
+  fill("wall", OUT, "span", function (s, n, i) {
+    s.style.setProperty("--r", [-3, 2, -1, 3, -2, 1, 0][i % 7] + "deg");
+    if (n === "Forbes India") s.className = "hot"; else if (i % 3 === 0) s.className = "w";
+  });
+  var hot = function (s, n) { if (n === "Forbes India" || n === "Times of India") s.className = "hot"; };
+  fill("mq1", OUT.slice(0, 7).concat(OUT.slice(0, 7)), "span", hot);
+  fill("mq2", OUT.slice(7).concat(OUT.slice(7)), "span", hot);
+
+  // Team diagram: 8 hires on the inner ring, 12 agencies on the outer.
+  function ring(id, n, rad, size, color) {
+    var el = document.getElementById(id);
+    for (var i = 0; i < n; i++) {
+      var d = document.createElement("i");
+      d.style.cssText = "--a:" + (360 / n * i) + "deg;--rad:" + rad + ";--s:" + size + ";--c:" + color;
+      el.appendChild(d);
+    }
+  }
+  ring("ring1", 8, "30cqw", "9cqw", "var(--glow)");
+  ring("ring2", 12, "50cqw", "5cqw", "rgba(255,255,255,0.85)");
+
+  // Hero: each verb lights up in turn and brings its work forward.
+  var stage = document.querySelector(".shelf");
+  var objs = $(".piece"), verbs = $(".hh__title .v[data-g]"), chips = $(".hh__chips button");
+  var held = false, vi = -1;
+  function focus(test) {
+    stage.classList.toggle("dim", !!test);
+    objs.forEach(function (o) { o.classList.toggle("on", !!test && test(o)); });
+  }
+  function nextVerb() {
+    if (held) return;
+    vi = (vi + 1) % (verbs.length + 1);
+    verbs.forEach(function (v, i) { v.classList.toggle("on", i === vi); });
+    if (vi === verbs.length) return focus(null);
+    var g = verbs[vi].dataset.g;
+    focus(function (o) { return o.dataset.g.split(" ").indexOf(g) > -1; });
+  }
+  chips.forEach(function (c) {
+    function on() { held = true; verbs.forEach(function (v) { v.classList.remove("on"); }); chips.forEach(function (x) { x.classList.toggle("on", x === c); }); focus(function (o) { return o.dataset.k === c.dataset.k; }); }
+    function off() { held = false; c.classList.remove("on"); focus(null); vi = -1; }
+    c.addEventListener("pointerenter", function (e) { if (e.pointerType !== "touch") on(); });
+    c.addEventListener("pointerleave", function (e) { if (e.pointerType !== "touch") off(); });
+    c.addEventListener("focus", on); c.addEventListener("blur", off);
+  });
+  // Tabs: one discipline at a time, advancing on their own until touched.
+  var tabsEl = document.querySelector(".tabs"), tabs = $(".tab"), pans = $(".pan"), cur = 0, timer = null, seen = false, stopped = false;
+  function playIn(scope, yes) {
+    $("video", scope).forEach(function (v) {
+      if (yes) { if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      else v.pause();
+    });
+  }
+  function show(i) {
+    cur = i;
+    tabs.forEach(function (t, k) { t.setAttribute("aria-selected", k === i ? "true" : "false"); });
+    pans.forEach(function (p, k) { p.classList.toggle("on", k === i); playIn(p, k === i && seen); });
+  }
+  function auto() { if (reduce || stopped) return; tabsEl.classList.add("auto"); timer = setInterval(function () { show((cur + 1) % tabs.length); }, 7000); }
+  tabs.forEach(function (t, i) { t.addEventListener("click", function () { stopped = true; clearInterval(timer); tabsEl.classList.remove("auto"); show(i); }); });
+
+  // Count numbers up when they scroll into view.
+  function count(el) {
+    var m = el.textContent.match(/^(\D*)([\d.]+)(.*)$/); if (!m || reduce) return;
+    var end = parseFloat(m[2]), dec = (m[2].split(".")[1] || "").length, t0 = null;
+    (function step(t) {
+      if (!t0) t0 = t; var p = Math.min(1, (t - t0) / 1400), e = 1 - Math.pow(1 - p, 3);
+      el.textContent = m[1] + (end * e).toFixed(dec) + m[3];
+      if (p < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in"); io.unobserve(en.target);
+      if (en.target.hasAttribute("data-count")) count(en.target);
+    });
+  }, { rootMargin: "0px 0px -6% 0px", threshold: 0.05 });
+  $(".rise, [data-count]").forEach(function (t) { io.observe(t); });
+
+  // Videos play only while on screen; the tabs start advancing once seen.
+  var vio = new IntersectionObserver(function (es) {
+    es.forEach(function (en) {
+      var t = en.target;
+      if (t.classList.contains("panels")) { seen = en.isIntersecting; playIn(pans[cur], seen); if (seen && !timer) auto(); return; }
+      playIn(t, en.isIntersecting);
+    });
+  }, { rootMargin: "100px 0px" });
+  $(".panels, .xp__pane, .portal").forEach(function (t) { vio.observe(t); });
+
+  // Viewer for slides, pages, panels and the film.
+  function seq(prefix, n) { var a = []; for (var i = 1; i <= n; i++) a.push("home/work/" + prefix + "-" + i + ".jpg"); return a; }
+  var GAL = {
+    carousel: { title: "The Last Click", sub: "LinkedIn carousel for a venture capital firm", items: seq("carousel", 9) },
+    gifts: { title: "The 12 Gifts of Commerce Media", sub: "Holiday comic series, DaVinci Commerce", items: seq("gift", 14) },
+    bank: { title: "A leading bank in Vietnam", sub: "Case study, Kuliza", items: seq("bank", 7), doc: true },
+    module: { title: "Product Configuration Platform", sub: "Module document, Kuliza", items: seq("module", 6), doc: true },
+    film: { title: "Defining Your Startup's Culture", sub: "Founder film, Sequoia Capital India", video: "home/work/culture.mp4", poster: "home/work/culture.jpg" }
+  };
+  var lb = document.getElementById("lb"), lbBody = document.getElementById("lbBody"), lbNav = document.getElementById("lbNav");
+  var gal = null, gi = 0, opener = null;
+  function draw() {
+    lbBody.textContent = ""; lbBody.className = "lb__body" + (gal.doc ? " doc" : ""); lbBody.scrollTop = 0;
+    if (gal.video) {
+      var v = document.createElement("video"); v.src = gal.video; v.poster = gal.poster; v.controls = true; v.autoplay = true; v.playsInline = true; lbBody.appendChild(v);
+    } else {
+      var im = document.createElement("img"); im.src = gal.items[gi]; im.alt = gal.title + ", " + (gi + 1) + " of " + gal.items.length; lbBody.appendChild(im);
+      document.getElementById("lbCount").textContent = (gi + 1) + " / " + gal.items.length;
+    }
+  }
+  function openGal(key, from) {
+    gal = GAL[key]; gi = 0; opener = from;
+    document.getElementById("lbTitle").textContent = gal.title; document.getElementById("lbSub").textContent = gal.sub;
+    lbNav.style.display = gal.video ? "none" : "";
+    draw(); lb.classList.add("open"); if (lenis) lenis.stop(); document.getElementById("lbClose").focus();
+  }
+  function closeGal() { lb.classList.remove("open"); lbBody.textContent = ""; if (lenis) lenis.start(); if (opener) opener.focus(); gal = null; }
+  function stepGal(d) { if (!gal || gal.video) return; gi = (gi + d + gal.items.length) % gal.items.length; draw(); }
+  $("[data-g].tile, [data-g].page").forEach(function (b) { b.addEventListener("click", function () { stopped = true; clearInterval(timer); tabsEl.classList.remove("auto"); openGal(b.dataset.g, b); }); });
+  document.getElementById("lbClose").addEventListener("click", closeGal);
+  document.getElementById("lbPrev").addEventListener("click", function () { stepGal(-1); });
+  document.getElementById("lbNext").addEventListener("click", function () { stepGal(1); });
+  document.addEventListener("keydown", function (e) {
+    if (!gal) return;
+    if (e.key === "Escape") closeGal(); else if (e.key === "ArrowRight") stepGal(1); else if (e.key === "ArrowLeft") stepGal(-1);
+  });
+
+  requestAnimationFrame(function () { requestAnimationFrame(function () {
+    root.classList.remove("loading");
+    if (!reduce) setTimeout(function () { nextVerb(); setInterval(nextVerb, 2600); }, 2200);
+  }); });
+})();
+</script>
 </body>
 </html>

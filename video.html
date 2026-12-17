@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en" class="js loading">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ninisha Pradhan storytelling portfolio</title>
+<meta name="description" content="Video by Ninisha Pradhan: original series, brand explainers and creator collaborations." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" />
+<link rel="stylesheet" href="video/video.css?v=4" />
+</head>
+<body>
+
+<nav class="nav" aria-label="Portfolio">
+  <a class="nav__name" href="./">Ninisha Pradhan</a>
+  <div class="nav__tabs">
+    <a class="nav__tab" href="./">Home</a>
+    <a class="nav__tab" href="./video.html" aria-current="page">Storytelling</a>
+    <a class="nav__tab" href="./web.html">Web</a>
+  </div>
+</nav>
+
+<main>
+  <header class="hero">
+    <h1 class="hero__word">Stories</h1>
+    <div class="fan"></div>
+    <p class="hero__note">Original series, explainers and creator collaborations. I led concept, scripting, creative direction and production on every one, working alongside agencies.</p>
+  </header>
+
+  <section class="panel" aria-label="Overview">
+    <video src="video/media/spotted-samdish-preview.mp4" poster="video/media/spotted-samdish.jpg" muted loop playsinline autoplay></video>
+    <div class="panel__text">
+      <h2 class="display" data-reveal>Stories about young builders, campus characters and the brands everyone is talking about</h2>
+    </div>
+  </section>
+
+  <div id="groups"></div>
+</main>
+
+<footer class="foot">
+  <div class="foot__panel">
+    <h2 class="display" data-reveal>Also designs and builds for the web</h2>
+    <a class="foot__link" href="./web.html">See the web work</a>
+  </div>
+  <p class="foot__small">Videos made for Mesa School of Business. Shown here as portfolio pieces by Ninisha Pradhan.</p>
+</footer>
+
+<div class="modal" id="player" role="dialog" aria-modal="true" aria-labelledby="player-title">
+  <div class="modal__scrim"></div>
+  <div class="modal__sheet" data-lenis-prevent>
+    <button class="modal__close" type="button" aria-label="Close player">&times;</button>
+    <div class="modal__media"></div>
+    <div class="modal__info"></div>
+  </div>
+</div>
+
+<script src="https://unpkg.com/lenis@1.1.14/dist/lenis.min.js"></script>
+<script src="video/videos.js?v=3"></script>
+<script src="video/video.js?v=3"></script>
+</body>
+</html>

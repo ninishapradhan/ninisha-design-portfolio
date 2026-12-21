@@ -92,7 +92,8 @@ window.SHOW_PLACEHOLDERS = false;
       heading: "With creators",
       blurb: "Videos made with the creators and founders who came to campus, including Ashneer Grover, Samdish Bhatia, FoodPharmer and Saad Khaja.",
       videos: [
-        v({ youtube: "XQdf94qdS9I", title: "Ashneer Grover vs. a ₹10 caffeine startup: will it work?", series: "Ashneer Grover, on YouTube", why: "A one-to-one mentorship session where a student founder puts a ₹10 caffeine sachet startup in front of Ashneer Grover.", results: [{ value: "450k+", label: "views in 24 hours on YouTube" }] }),
+        v({ youtube: "XQdf94qdS9I", title: "Ashneer Grover vs. a ₹10 caffeine startup: will it work?", series: "Ashneer Grover, on YouTube", why: "A one-to-one mentorship session where a student founder puts a ₹10 caffeine sachet startup in front of Ashneer Grover.", results: [{ value: "1M+", label: "views on YouTube" }, { value: "450k+", label: "views in the first 24 hours" }] }),
+        v({ youtube: "mJPe8TMZQZI", title: "Ashneer Grover vs Students: Who Has the Better Business Sense?", series: "Ashneer Grover, on YouTube", why: "The second episode from the Ashneer Grover campus day: students take on Ashneer in a test of business sense.", results: [{ value: "180k+", label: "views in 24 hours on YouTube" }] }),
         v({ slug: "ashneer-mentorship", title: "Is India ready for caffeine sachets?", series: "Ashneer Grover", why: "A reel cut from the Ashneer Grover mentorship episode, made to send Instagram viewers to the full video on YouTube." }),
         v({ slug: "business-terms-with-samdish", title: "Business Terms Gone Wrong", series: "Samdish Bhatia", why: "A quick-fire game filmed with Samdish Bhatia on campus: guess the business term before the clock runs out." }),
         v({ slug: "cold-calling-r1", title: "Why cold calls die at a no", series: "Saad Khaja", why: WHY_SAAD }),
